@@ -1750,8 +1750,228 @@ $\yueni\lim_{n\to\infty}I_n=\ans{\dfrac{1+e^{-\pi}}{2\p{1-e^{-\pi}}}}$\\
     \lim_{n\to\infty}\dint{0}{n\pi}e^{-x}\left|\sin nx\right|dx
   \end{align*}
 \end{thickitembox}
-\hokukan\quad ほげ\\
-\hokukai\quad ほげ
+\hokukan\quad 東工大での経験があるので,同じく「$k$番目の山を考えて,その無限和を求めよう.」とういう方針が思いつきますが,
+少し進めると上手くいかないことに気づきます.そこで,$\sin\ans{n}x$であるから,$\ans{x軸方向に\dfrac1n倍される}$ことに注意して,
+再度グラフを描いて方針を検討しましょう.グラフを描くと,積分区間に$n$が入っているので,上手い置換ができません.そこで,直接積分するのは諦めて,
+\ans{ハサミウチの原理}を考えましょう.ハサミウチの手順は次のような感じです.\\
+  1.定義域で不等式を作る.\\
+  2.定義域に対応した関数の不等式を作る.\\
+  3.$\int や\wa{}{}$をつけ,計算しやすいものから計算する.\\
+  4.極限をとる.\\
+\hokukai\quad $I_n=\dint{0}{n\pi}e^{-x}\left|\sin nx\right|dx$とおく.$y=e^{-x}\left|\sin nx\right|$のグラフは次図のようになる.
+\begin{center}
+  \begin{tikzpicture}[
+  x=0.75cm,
+  y=4.0cm,
+  >=latex,
+  line cap=round,
+  line join=round
+]
+  % 描画用の値
+  \def\N{10} % n：8以上の整数
+  \def\K{3}  % R_k を表示する区間
+
+  % 横座標の1単位が、実際の x の π/n に対応する。
+
+  %================================
+  % 左側：0 から 5π/n
+  %================================
+
+  % 曲線の下を斜線で塗る
+  \path[pattern=north east lines]
+    (0,0)
+    -- plot[domain=0:5,samples=301]
+       (\x,{exp(-pi*\x/\N)*abs(sin(180*\x))})
+    -- (5,0)
+    -- cycle;
+
+  % 包絡線 y=e^{-x}
+  \draw[semithick,domain=-0.25:5,samples=160]
+    plot (\x,{exp(-pi*\x/\N)});
+
+  % 曲線 y=e^{-x}|sin nx|
+  \draw[thick,domain=0:5,samples=301]
+    plot (\x,{exp(-pi*\x/\N)*abs(sin(180*\x))});
+
+  % 横軸と x=0 の縦線
+  \draw (-0.4,0)--(5.08,0);
+  \draw[thin] (0,0)--(0,1);
+  \draw[fill=white] (0,1) circle[radius=1.3pt];
+
+  \node[below left] at (0,0) {$O$};
+
+  % 目盛り
+  \foreach \j in {1,...,5}{
+    \draw[thin] (\j,0)--(\j,-0.015);
+  }
+
+  \node[below=4pt] at (1,0)
+    {$\frac{\pi}{n}$};
+
+  % 第k区間の両端
+  \draw[thin]
+    ({\K-1},0)--({\K-1.25},-0.13)
+    node[below] {$\frac{(k-1)\pi}{n}$};
+
+  \draw[thin]
+    (\K,0)--({\K+0.15},-0.13)
+    node[below] {$\frac{k\pi}{n}$};
+
+  % 第k区間の領域
+  \node[fill=white,inner sep=1pt]
+    at ({\K-0.5},{0.35*exp(-pi*(\K-0.5)/\N)})
+    {$R_k$};
+
+  %================================
+  % 曲線のラベル
+  %================================
+  \node[anchor=west] at (-0.3,1.15)
+    {$y=e^{-x}$};
+
+  \node[anchor=west] (waveLabel) at (2.1,0.91)
+    {$y=e^{-x}|\sin nx|$};
+
+  \draw[thin,-{latex}]
+    (waveLabel.west)
+    to[out=200,in=70]
+    (1.5,{exp(-pi*1.5/\N)});
+
+  %================================
+  % 途中の省略記号
+  %================================
+  \foreach \s in {5.3,5.55}{
+    \draw
+      (\s,-0.04)
+      .. controls ({\s-0.22},0.07)
+               and ({\s+0.22},0.25)
+      .. (\s,0.36);
+  }
+
+  %================================
+  % 右側：最後の2区間
+  %================================
+  \begin{scope}[shift={(5.95,0)}]
+
+    % 曲線の下を斜線で塗る
+    \path[pattern=north east lines]
+      (0,0)
+      -- plot[domain=0:2,samples=121]
+         (\x,{exp(-pi*(\N-2+\x)/\N)
+                    *abs(sin(180*\x))})
+      -- (2,0)
+      -- cycle;
+
+    % 包絡線
+    \draw[semithick,domain=0:2.2,samples=90]
+      plot (\x,{exp(-pi*(\N-2+\x)/\N)});
+
+    % 曲線
+    \draw[thick,domain=0:2,samples=121]
+      plot (\x,{exp(-pi*(\N-2+\x)/\N)
+                 *abs(sin(180*\x))});
+
+    % 横軸
+    \draw[->] (0,0)--(2.5,0)
+      node[right] {$x$};
+
+    \foreach \j in {1,2}{
+      \draw[thin] (\j,0)--(\j,-0.015);
+    }
+
+    \node[below=4pt] at (2,0) {$\pi$};
+
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+上図より,$\dfrac{k-1}{n}\pi\leq x\leq\dfrac{k}{n}\pi$では,$e^{-\frac{k}{n}\pi}\leq e^{-x}\leq e^{-\frac{k-1}{n}\pi}$なので,
+  \begin{align*}
+  e^{-\frac{k}{n}\pi}\left|\sin nx\right|\leq e^{-x}\left|\sin nx\right|\leq e^{-\frac{k-1}{n}\pi} \left|\sin nx\right|
+\end{align*}
+さらに,定積分の単調性より,\\
+ $ \dint{\frac{k-1}{n}\pi}{\frac{k}{n}\pi}e^{-\frac{k}{n}\pi}\left|\sin nx\right|dx\leq \dint{\frac{k-1}{n}\pi}{\frac{k}{n}\pi}e^{-x}\left|\sin nx\right|dx\\\hspace{3.3cm}\H\leq \dint{\frac{k-1}{n}\pi}{\frac{k}{n}\pi}e^{-\frac{k-1}{n}\pi} \left|\sin nx\right|dx$\\
+ すなわち,\\
+$ e^{-\frac{k}{n}\pi}\dint{\frac{k-1}{n}\pi}{\frac{k}{n}\pi}\left|\sin nx\right|dx\leq \dint{\frac{k-1}{n}\pi}{\frac{k}{n}\pi}e^{-x}\left|\sin nx\right|dx\\\hspace{3.3cm}\H\leq e^{-\frac{k-1}{n}\pi} \dint{\frac{k-1}{n}\pi}{\frac{k}{n}\pi}\left|\sin nx\right|dx$\\
+ここで,$\maruichi=\dint{\frac{k-1}{n}\pi}{\frac{k}{n}\pi}\left|\sin nx\right|dx$は,下図の斜線部の面積に対応している.
+\begin{center}
+  \begin{tikzpicture}[
+  x=3.6cm,
+  y=2.6cm,
+  >=latex,
+  line cap=round,
+  line join=round
+]
+  % 描画上の横座標：
+  % 0 が (k-1)π/n、1 が kπ/n に対応する
+
+  % 幅 π/n、高さ1の長方形
+  \draw (0,0) rectangle (1,1);
+
+  % 曲線の下の領域
+  \path[pattern=north east lines]
+    (0,0)
+    -- plot[domain=0:1,samples=101]
+       (\x,{sin(180*\x)})
+    -- (1,0)
+    -- cycle;
+
+  % 上側の点線 y=1
+  \draw[densely dashed,thin]
+    (-0.3,1)--(1.3,1)
+    node[right] {$y=1$};
+
+  % 長方形の輪郭
+  \draw[thin] (0,0) rectangle (1,1);
+
+  % 横軸
+  \draw[->] (-0.35,0)--(1.45,0)
+    node[right] {$x$};
+
+  % y=|sin nx|：隣の山の一部も描く
+  \draw[thick,domain=-0.3:1.3,samples=161]
+    plot (\x,{abs(sin(180*\x))});
+
+  % 曲線の式
+  \node[above] at (0.5,1.12)
+    {$y=|\sin nx|$};
+
+  % 区間の両端
+  \fill (0,0) circle[radius=1.3pt];
+  \fill (1,0) circle[radius=1.3pt];
+
+  \node[below=5pt] at (0,0)
+    {$\displaystyle\frac{(k-1)\pi}{n}$};
+
+  \node[below=5pt] at (1,0)
+    {$\displaystyle\frac{k\pi}{n}$};
+
+  % 斜線部分の面積
+  \node[fill=white,inner sep=2pt] at (0.5,0.4)
+    {$\displaystyle\frac{2}{n}$};
+
+\end{tikzpicture}
+\end{center}
+$y=\sin x$の$0\to\pi$までの面積は2であり,本問はそのグラフが$\dfrac1n$倍されているので,面積も$\dfrac1n$される.
+従って,$\maruichi$の面積は$\dfrac2n$である.\\
+このことより,$\asta$の不等式は,
+\begin{align*}
+  \dfrac2ne^{-\frac{k}{n}\pi}\leq\dint{\frac{k-1}{n}\pi}{\frac{k}{n}\pi}e^{-x}\left|\sin nx\right|dx\leq\dfrac2ne^{-\frac{k-1}{n}\pi}
+\end{align*}
+$k=1\to k=n$で足し合わせて,
+\begin{align*}
+  \underbrace{\dfrac2n\wa{k=1}{n^2}e^{-\frac{k}{n}\pi}}_{\marusan}\leq\wa{k=1}{n^2}\dint{\frac{k-1}{n}\pi}{\frac{k}{n}\pi}e^{-x}\left|\sin nx\right|dx\leq\underbrace{\dfrac2n\wa{k=1}{n^2}e^{-\frac{k-1}{n}\pi}}_{\maruni}
+\end{align*}
+$\maruni$において,等比数列の和より,
+\begin{align*}
+  \dfrac2n\wa{k=1}{n^2}e^{-\frac{k}{n}\pi}&=\dfrac{2}{n}\wa{k=1}{n^2}\p{e^{-\frac{\pi}{n}}}^{k-1}=\dfrac{2}{n}\times\dfrac{\p{e^{-\frac{\pi}{n}}}^{n^2}-1}{e^{-\frac{\pi}{n}}-1}\\
+  &=\dfrac2n\times\dfrac{e^{-n\pi}-1}{e^{-\frac{\pi}{n}}-1}=\dfrac{2}{n}\times\dfrac{\p{e^{-\pi}}^n-1}{\dfrac{e^{-\frac{\pi}{n}}-1}{-\frac{\pi}{n}}}\times\dfrac{1}{-\frac{\pi}{n}}\\
+  &\xrightarrow{n\to\infty}\dfrac{2}{\pi}
+\end{align*}
+\newpage
+同様に,$\marusan\xrightarrow{n\to\infty}\dfrac{2}{\pi}$\\
+以上より,ハサミウチの原理から
+\begin{align*}
+  \lim_{n\to\infty}I_n=\ans{\dfrac{2}{\pi}}
+\end{align*}
 \begin{thickitembox}
   {\ba{4$\bullet$2}\midashikakko{$e$の展開}}
   以上の整数$n$に対して,
@@ -1779,7 +1999,84 @@ $\yueni\lim_{n\to\infty}I_n=\ans{\dfrac{1+e^{-\pi}}{2\p{1-e^{-\pi}}}}$\\
   \miginote{岩手県立大・ソフトウェア-前期}
 \end{thickitembox}
 \hokukan\quad ほげ\\
-\hokukai\quad ほげ
+\hokukai\quad\kakkoichib \begin{align*}
+  a_n
+  &=\int_0^1\frac{(1-x)^n}{n!}e^x\,dx\\
+  a_0
+  &=\int_0^1\frac{(1-x)^0}{0!}e^x\,dx\\
+  &=\int_0^1 e^x\,dx
+   =\left[e^x\right]_0^1
+   =\ans{e-1}
+\end{align*}
+\begin{align*}
+  \text{\kakkonib}\quad
+  a_{n+1}
+  &=\int_0^1\frac{(1-x)^{n+1}}{(n+1)!}e^x\,dx\\
+  &=\int_0^1\frac{(1-x)^{n+1}}{(n+1)!}(e^x)'\,dx\\
+  &=\left[
+      \frac{(1-x)^{n+1}}{(n+1)!}e^x
+    \right]_0^1\\
+  &\quad
+    -\int_0^1
+      \left(\frac{(1-x)^{n+1}}{(n+1)!}\right)'
+      e^x\,dx\\
+  &=-\frac{1}{(n+1)!}
+    +\int_0^1\frac{(1-x)^n}{n!}e^x\,dx\\
+  &=a_n-\frac{1}{(n+1)!}
+\end{align*}
+\noindent
+\kakkosanb\quad
+$\displaystyle a_{k+1}-a_k=-\frac{1}{(k+1)!}$
+
+$k$ を $0$ から $n-1$ まで変化させて足しあわせると
+\[
+  a_n-a_0=-\sum_{k=1}^{n}\frac{1}{k!}
+\]
+\begin{align*}
+  a_n
+  &=a_0-\sum_{k=1}^{n}\frac{1}{k!}\\
+  &=e-1-\sum_{k=1}^{n}\frac{1}{k!}\\
+  &=e-\sum_{k=0}^{n}\frac{1}{k!}
+\end{align*}
+
+\noindent
+\kakkoshib\quad
+$0\leqq x\leqq1$ のとき
+$(1-x)^n\geqq0$，$0\leqq e^x\leqq e$
+\[
+  0\leqq\frac{(1-x)^n}{n!}e^x
+  \leqq\frac{(1-x)^n}{n!}e
+\]
+\[
+  0\leqq a_n
+  \leqq e\int_0^1\frac{(1-x)^n}{n!}\,dx
+\]
+ここで
+\begin{align*}
+  \int_0^1\frac{(1-x)^n}{n!}\,dx
+  &=\left[
+      -\frac{(1-x)^{n+1}}{(n+1)!}
+    \right]_0^1\\
+  &=\frac{1}{(n+1)!}
+\end{align*}
+であるから
+$\displaystyle 0\leqq a_n\leqq\frac{e}{(n+1)!}$
+である.
+\par\noindent
+\kakkogob\quad
+$\displaystyle\lim_{n\to\infty}\frac{e}{(n+1)!}=0$
+であるからハサミウチの原理により
+$\displaystyle\lim_{n\to\infty}a_n=0$
+である.（3）の結果より
+\begin{align*}
+  \sum_{k=0}^{\infty}\frac{1}{k!}
+  &=\lim_{n\to\infty}\sum_{k=0}^{n}\frac{1}{k!}\\
+  &=\lim_{n\to\infty}(e-a_n)
+   =e
+\end{align*}
+よって
+$\displaystyle e=\sum_{k=0}^{\infty}\frac{1}{k!}$
+が示された.\\
 \begin{thickitembox}
   {\ba{4$\bullet$3}\midashikakko{部分積分}}
   数列$\B{a_n}$を次のように定める.
@@ -1801,5 +2098,82 @@ $\yueni\lim_{n\to\infty}I_n=\ans{\dfrac{1+e^{-\pi}}{2\p{1-e^{-\pi}}}}$\\
   \miginote{弘前大-理工}
 \end{thickitembox}
 \hokukan\quad ほげ\\
-\hokukai\quad ほげ
+\hokukai\quad\kakkoichib\begin{align*}
+  a_1&=\int_0^1 xe^{1-x}\,dx\\
+  &=\int_0^1 x\bigl(-e^{1-x}\bigr)'\,dx\\
+  &=\left[x\bigl(-e^{1-x}\bigr)\right]_0^1
+    -\int_0^1(x)'\bigl(-e^{1-x}\bigr)\,dx\\
+  &=-1+\left[-e^{1-x}\right]_0^1
+    =-1-1+e
+    =\ans{e-2}
+\end{align*}
+\kakkonib
+\begin{align*}
+  a_{n+1}
+  &=\frac{1}{(n+1)!}
+    \int_0^1 x^{n+1}e^{1-x}\,dx\\
+  &=\frac{1}{(n+1)!}
+    \int_0^1 x^{n+1}\bigl(-e^{1-x}\bigr)'\,dx\\
+  &=\frac{1}{(n+1)!}
+    \left\{
+      \begin{aligned}
+        &\left[x^{n+1}\bigl(-e^{1-x}\bigr)\right]_0^1\\
+        &\quad
+        -\int_0^1(x^{n+1})'
+          \bigl(-e^{1-x}\bigr)\,dx
+      \end{aligned}
+    \right\}\\
+  &=\frac{1}{(n+1)!}
+    \left\{
+      -1+(n+1)\int_0^1 x^ne^{1-x}\,dx
+    \right\}\\
+  &=\frac{1}{(n+1)!}
+    \left\{-1+(n+1)\cdot n!\cdot a_n\right\}\\
+  &=\ans{a_n-\dfrac{1}{(n+1)!}}
+\end{align*}
+\noindent
+\kakkosanb\quad
+$0\leqq x\leqq1$ で $0<e^{1-x}\leqq e$
+
+$x^n\geqq0$ をかけて
+\[
+  0\leqq x^ne^{1-x}\leqq ex^n
+\]
+\[
+  0\leqq\int_0^1 x^ne^{1-x}\,dx
+  \leqq\int_0^1 ex^n\,dx
+  =\frac{e}{n+1}
+\]
+\begin{align*}
+  0\leqq a_n
+  &=\frac{1}{n!}\int_0^1 x^ne^{1-x}\,dx\\
+  &\leqq\frac{1}{n!}\cdot\frac{e}{n+1}
+   =\frac{e}{(n+1)!}
+\end{align*}
+$\displaystyle\lim_{n\to\infty}\frac{e}{(n+1)!}=0$
+であるから，ハサミウチの原理より
+\[
+  \lim_{n\to\infty}a_n=\ans{0}
+\]
+（2）より
+\[
+  \frac{1}{(n+1)!}=a_n-a_{n+1}
+\]
+\[
+  \frac{1}{(k+1)!}=a_k-a_{k+1}
+\]
+で $k=1,\ldots,n$ とした式を辺ごとに加え
+\begin{align*}
+  \frac{1}{2!}+\cdots+\frac{1}{(n+1)!}
+  &=a_1-a_{n+1}\\
+  \frac{1}{2!}+\cdots+\frac{1}{(n+1)!}
+  &=e-2-a_{n+1}\\
+  1+\frac{1}{1!}+\cdots+\frac{1}{(n+1)!}
+  &=e-a_{n+1}\\
+  \sum_{k=0}^{n+1}\frac{1}{k!}
+  &=e-a_{n+1}
+\end{align*}
+\[
+  \ans{\displaystyle\sum_{k=0}^{\infty}\frac{1}{k!}=e}
+\]
 \end{document}
