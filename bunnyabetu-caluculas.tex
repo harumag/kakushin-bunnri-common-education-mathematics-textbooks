@@ -14,6 +14,30 @@
 \renewcommand{\baselinestretch}{1.3}
 \newcommand{\midashikakko}[1]{《#1》}%ダブルのカギカッコ
 \newcommand{\ans}[1]{\mbox{\boldmath{$#1$}}}
+\newcommand{\yrotationarrow}[2][0]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[->,>=latex]
+      (120:4mm and 1.5mm)
+      arc[
+        start angle=-240,
+        end angle=60,
+        x radius=4mm,
+        y radius=1.5mm
+      ];
+  \end{scope}%
+  }
+  \newcommand{\xrotationarrow}[2][0]{%
+  \begin{scope}[shift={(#2,#1)},rotate=90]
+    \draw[->,>=latex]
+      (120:4mm and 1.5mm)
+      arc[
+        start angle=-240,
+        end angle=60,
+        x radius=4mm,
+        y radius=1.5mm
+      ];
+  \end{scope}%
+}
 \newcommand{\miginote}[1]{%
   \par\noindent\hfill（#1）\par
 }
@@ -2226,5 +2250,152 @@ $\displaystyle\lim_{n\to\infty}\frac{e}{(n+1)!}=0$
   \miginote{26 青山学院大・社会情報}
 \end{thickitembox}
 \hokukan\quad ほげ\\
-\hokukai\quad ほ
+\hokukai\quad ほ\\\\
+{\Large 求積IIの解答は配布したので,省略します.}
+\newpage
+{\Large\ans{6章　求積III（体積）}}\\
+\theme{体積の求め方}\\
+体積の公式はたくさんありますが,覚えておくべきことは次の2つくらいでしょう.
+\begin{align*}
+  &\doichi 微小面積(\Delta S)\times 微小厚み（\Delta l）を寄せ集める.\\
+  &\doni バウムクーヘン分割
+\end{align*}
+\doichi については,講義の方で散々扱って,大丈夫だと思うので,バウムクーヘン積分について解説しておこうと思います.\\
+\begin{itembox}
+  [l]{\enpitu バウムクーヘン積分}
+  $0\leq a<b$のとき,$a\leq x\leq b$において,曲線$y=f(x)$と曲線$y=g(x)$の間にある部分を$y$軸の周りに回転してできる立体の体積$V$は,
+  \begin{center}
+    $V=\dint{a}{b}2\pi x\left|f(x)-g(x)\right|dx$
+  \end{center}
+\end{itembox}
+証明は省略します.具体的な問題で使い方を学びましょう.\\\\
+  \reidaic\kakkoichi\quad $a>0,a\neq1$のとき,$\int xa^xdx$を求めよ.積分定数は省略してよい.\\
+  \kakkoni\quad 2曲線$y=4^x,y=8^x$と直線$x=1$に囲まれた部分を$y$軸のまわりに1回転してできる回転体の体積$V$を求めよ.\\
+  \hokukan\kakkoni\quad 2曲線の$y$軸回転なので,バウムクーヘンの出番です.\\
+  \hokukai\kakkoichib\quad$I=\int xa^xdx$とおく.
+  \begin{align*}
+    I&=\int xe^{x\log a}dx=\int x\p{\dfrac{e^{x\log a}}{\log a}}^\prime dx\\
+    &=\dfrac{xe^{x\log a}}{\log a}-\dfrac{1}{\log a}\int a^xdx\\
+    &=\ans{\dfrac{xa^x}{\log a}-\dfrac{a^x}{\p{\log a}^2}}
+  \end{align*}
+  \kakkonib\quad バウムクーヘン積分より,
+  \begin{align*}
+    V&=2\pi\dint{0}{1}x\p{8^x-4^x}dx\\
+    &=2\pi\tint{\B{\dfrac{x8^x}{\log 8}-\dfrac{8^x}{\p{\log 8}^2}}-\B{\dfrac{x4^x}{\log4}-\dfrac{4^x}{\p{\log4}^2}}}{0}{1}\\
+    &=2\pi\p{\dfrac{8}{3\log2}-\dfrac{8-1}{9\p{\log8}^2}-\dfrac{4}{2\log2}+\dfrac{4-1}{4\p{\log2}^2}}\\
+    &=2\pi\p{\dfrac{2}{3\log2}-\dfrac{1}{36\p{\log2}^2}}\\
+    &=\ans{\pi\p{\dfrac{4}{3\log2}-\dfrac{1}{18\p{\log2}^2}}}
+  \end{align*}
+  \hokubekkai\\
+  バウムクーヘン積分を使わないと次のようになります.
+  \begin{center}
+    \begin{tikzpicture}
+      \draw[->,>=latex](-1,0)--(2,0)node[right]{$x$};
+      \draw[->,>=latex](0,-0.2)--(0,4.2)node[above]{$y$};
+      \fill[black!20](0,0.5)--plot[domain=0:1] (\x,{2^(\x)-0.5})--(1,0.5)--(1,3.5)--plot[domain=1:0](\x,{4^(\x)-0.5})--cycle;
+      \draw[domain=-0.7:1.5]plot(\x,{2^(\x)-0.5})node[right]{$y=4^x$};
+      \draw[domain=-0.4:1.1]plot(\x,{4^(\x)-0.5})node[above]{$y=8^x$};
+      \draw[dashed](1,0)node[below]{1}--(1,{2-0.5})--(0,{2-0.5})node[left]{4};
+      \draw[dashed](1,0)--(1,{4-0.5})--(0,{4-0.5})node[left]{8};
+      \node[above left] at(0,0.5){1};
+      \draw(1,{4-0.5})--(1,{2-0.5});
+      \draw[->,>=latex](-2mm,3) arc[start angle=-240 ,end angle=60,x radius=4mm,y radius=1.5mm];
+      \node[below left]at(0,0){O};
+    \end{tikzpicture}
+  \end{center}
+  $x=\log_4y,x=\log_8y$とする.このとき体積$V$は,
+  \begin{align*}
+    V=\dint{0}{1}\pi x^2\cdot\dfrac{dy}{dx}dx+4\pi-\dint{0}{1}\pi x^2\cdot\dfrac{dy}{dx}dx
+  \end{align*}
+  ただし,第一の積分は$y=4^x$,第二の積分はでは$y=8^x$であるので,
+  \begin{align*}
+    V&=\dint{0}{1}\pi x^2\p{4^x}^\prime dx+4\pi-\dint{0}{1}\pi x^2\p{8^x}^\prime dx\\
+    &=\dint{0}{1}\pi x^2\p{4^x-8^x}^\prime dx+4\pi
+  \end{align*}
+  この積分を行えば,バウムクーヘン積分と同じ結果を得る.\\\\
+  \chud \theme{バウムクーヘン積分の解答上の注意}\\
+  記述の解答の中で,\ans{「バウムクーヘン積分より」}などと書く必要はない.いきなり解答で使ってよいのが私の持論である.\\\\
+  また,以下の演習問題は,バウムクーヘン積分を使うものも含まれる.
+  \begin{enshumondai}
+    [c]{演習問題}
+    \ba{6$\bullet$1}\midashikakko{$x$軸回転}\\
+    $0\leq x\leq\pi$で2曲線
+    \begin{align*}
+      y=x-\sin x,y=x+\sin x
+    \end{align*}
+    で囲まれた図形を$x$軸の周りに回転してできる立体の体積$V$を求めよ.\\%数3-検定外84
+    \ba{6$\bullet$2}\midashikakko{$x$軸回転}\\
+    $a$を定数とする.3曲線
+    \begin{align*}
+      y=ax^2,y=2\log x
+    \end{align*}
+    が共有点Pをもち,点Pにおいて共通の接線をもつとする.ただし,対数は自然対数とする.\\
+    \kakkoichi\quad $a$の値および点Pの座標を求めよ.\\
+    \kakkoni\quad $I=\int \log xdx$と$J=\int\p{\log x}^2dx$をそれぞれ求めよ.積分定数は省略してもよい.\\
+    \kakkosan\quad 曲線$y=ax^2$と曲線$y=2\log x$および$x$軸で囲まれた図形を,$x$軸のまわりに1
+    回転させてできる立体の図形の体積$V$を求めよ.\\%数3-検定外86
+    \ba{6$\bullet$3}\midashikakko{$y$軸回転}\\
+    曲線$C\colon y=\dfrac{1-x^2}{1+x^2}$と$x$軸で囲まれた部分を$y$軸まわりに1回転してできる立体の体積を求めよ.\\%数3-検定外87
+    \ba{6$\bullet$4}\midashikakko{$y$軸回転}\\
+    $xy$座標平面で,放物線$C_1\colon y=x^2$と$C_2\colon x^2+\p{y-\dfrac54}^2=1$で囲まれた図形を$y$軸の周りに回転してできる
+    立体の体積を求めよ.\\%数3-検定外88
+    \ba{6$\bullet$5}\midashikakko{バウムクーヘン}\\
+    $0\leq x\leq\dfrac{\pi}{4}$で2曲線$y=\sin x,y=\cos x$と$y$軸で囲まれた図形を$y$軸の周りに1
+    回転させてできる立体の体積$V$を求めよ.%数3-検定外92
+  \end{enshumondai}
+  \newpage
+  \fbox{\hspace{3.3cm}{\Large\ans{6章の解説}}\hspace{3.3cm}}\\
+  \chu 以下,増減表や増減凹凸表は省略して概形を示す.
+\begin{thickitembox}
+  {\ba{6$\bullet$1}\midashikakko{$x$軸回転}}
+   $0\leq x\leq\pi$で2曲線
+    \begin{align*}
+      y=x-\sin x,y=x+\sin x
+    \end{align*}
+    で囲まれた図形を$x$軸の周りに回転してできる立体の体積$V$を求めよ.
+\end{thickitembox}
+\hokukan\quad $x>0$のとき,$x>\sin x$は当たり前なので,$0<x-\sin x<x+\sin x$である.\\
+\hokukai\quad $x>0$のとき,$x>\sin x$なので,
+\begin{align*}
+  0<x-\sin x<x+\sin x
+\end{align*}
+である.従って,グラフの概形は下図で,求める体積は下図の網目部である.
+\begin{center}
+  \begin{tikzpicture}
+    \draw[->,>=latex](-0.5,0)--(3.5,0)node[right]{$x$};
+    \draw[->,>=latex](0,-0.5)--(0,3.5)node[above]{$y$};
+    \begin{scope}
+      \clip(-0.5,0)rectangle({3.2415},3.2415);
+      \fill[black!20](0,0)--plot[domain=0:pi,samples=300](\x,{\x+sin(\x r)})--plot[domain=pi:0,samples=300](\x,{\x-sin(\x r)})--cycle;
+      \draw [samples=300,domain=0:pi]plot(\x,{\x-sin(\x r)});
+      \draw [samples=300,domain=0:pi]plot(\x,{\x+sin(\x r)});
+    \end{scope}
+    \draw[dashed]({pi},0)node[below]{$\pi$}--({pi},{pi})--(0,{pi})node[left]{$\pi$};
+    \node[below left]at(0,0){O};
+    \draw ({pi/2},{pi/2+1}) to[bend left](2,3.4)node[above right]{$y=x+\sin x$};
+    \draw({2*pi/3},{2*pi/3-sqrt(3)/2})to[bend right](3.8,1.5)node[right]{$y=x-\sin x$};
+    \xrotationarrow[0]{2.5};
+  \end{tikzpicture}
+\end{center}
+求める体積$V$は,
+\begin{align*}
+  &V=\dint{0}{\pi}\pi\B{\p{x+\sin x}^2-\p{x-\sin x}^2}dx\\
+  &=4\pi\dint{0}{\pi}x\sin xdx\\
+  &\dfrac{V}{4\pi}=\dint{0}{\pi}x\p{-\cos x}^\prime dx\\
+  &=\tint{x\p{-\cos x}}{0}{\pi}-\dint{0}{\pi}\p{x}^\prime\p{-\cos x}^\prime dx\\
+  &=\pi+\dint{0}{\pi}\cos xdx=\pi+\tint{\sin x}{0}{\pi}=\pi\\
+  &V=\ans{4\pi^2}
+\end{align*}
+\begin{thickitembox}
+  {\ba{6$\bullet$2}\midashikakko{$x$軸回転}}
+   $a$を定数とする.3曲線
+    \begin{align*}
+      y=ax^2,y=2\log x
+    \end{align*}
+    が共有点Pをもち,点Pにおいて共通の接線をもつとする.ただし,対数は自然対数とする.\\
+    \kakkoichi\quad $a$の値および点Pの座標を求めよ.\\
+    \kakkoni\quad $I=\int \log xdx$と$J=\int\p{\log x}^2dx$をそれぞれ求めよ.積分定数は省略してもよい.\\
+    \kakkosan\quad 曲線$y=ax^2$と曲線$y=2\log x$および$x$軸で囲まれた図形を,$x$軸のまわりに1
+    回転させてできる立体の図形の体積$V$を求めよ.
+\end{thickitembox}
 \end{document}
