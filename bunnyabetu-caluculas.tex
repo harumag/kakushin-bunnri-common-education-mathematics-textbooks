@@ -2398,4 +2398,71 @@ $\displaystyle\lim_{n\to\infty}\frac{e}{(n+1)!}=0$
     \kakkosan\quad 曲線$y=ax^2$と曲線$y=2\log x$および$x$軸で囲まれた図形を,$x$軸のまわりに1
     回転させてできる立体の図形の体積$V$を求めよ.
 \end{thickitembox}
+\hokukan\quad 誘導にしっかりのれば解けます.また,ある点$\p{t,y}$で2曲線$y=f(x)$と$y=g(x)$が共通接線をもつ条件は,
+  \begin{align*}
+    \begin{cases}
+    f(t)=g(t)\\
+    f^\prime(t)=g^\prime(t)
+    \end{cases}です.
+  \end{align*}
+  \hokukai\quad\kakkoichib$f(x)=ax^2,g(x)=2\log x$とおくと,\\$f^\prime(x)=2ax,g^\prime(x)=\dfrac2x$となる.\\
+  いま,P$\p{t,f(t)}$とおくと,
+  \begin{align*}
+    &\begin{cases}
+      f(t)=g(t)\\
+      f^\prime(t)=g^\prime(t)
+    \end{cases}\doti\begin{cases}
+      at^2=2\log t\\
+      at=\dfrac1t
+    \end{cases}\\
+    &\doti\begin{cases}
+      \log t=\dfrac12\\
+      a=\dfrac1t^2
+    \end{cases}\doti\begin{cases}
+      t=\sqrt{e}\\
+      a=\dfrac1e
+    \end{cases}
+  \end{align*}
+  $\yueni a=\ans{\dfrac1e}$\\
+  また,$g(\sqrt{e})=1$なので,$\ans{\mathbf{P}\p{\sqrt{e},1}}$\\
+  \kakkonib\quad$I$は常識である.
+  \begin{align*}
+    I=\int\log xdx=\ans{x\log x-x}
+  \end{align*}
+  次に$J$を求める.
+  \begin{align*}
+    &J=\int\p{\log x}^2dx=\int\p{x}^\prime\p{\log x}^2dx\\
+    &=x\p{\log x}^2-\int x\B{\p{\log x}^2}^\prime dx\\
+    &=x\p{\log x}^2-2\int x\p{\log x}\cdot\dfrac1xdx\\
+    &=x\p{\log x}^2-2\int\log xdx\\
+    &=\ans{x\p{\log x}^2-2x\log x+2x}
+  \end{align*}
+  \chu 求めた不定積分は,必ず微分して元に戻ることを確認せよ.\\
+  \kakkosanb\quad$f(x)=\dfrac{x^2}{e},g(x)=2\log x$より,求める体積は下図網目部を$x$軸に回転させた部分である.
+  \begin{center}
+    \begin{tikzpicture}[scale=1.5]
+      \draw[->,>=latex](-0.5,0)--(2.5,0)node[right]{$x$};
+      \draw[->,>=latex](0,-0.5)--(0,2.7)node[above]{$y$};
+      \begin{scope}
+        \clip(0,-1)rectangle(2.5,3);
+        \fill[black!20](0,0)--plot[samples=300,domain=0:{sqrt(2.713)}](\x,{pow(\x,2)/2.713})--plot[samples=300,domain={sqrt(2.713)}:1](\x,{2*ln(\x)})--cycle;
+        \draw[thick,samples=300,domain=0.8:3.5]plot(\x,{2*ln(\x)});
+        \draw[thick,samples=300]plot(\x,{pow(\x,2)/2.713});
+        \draw(2,{2^2/2.713})to[bend left](1.5,1.5)node[left]{$y=f(x)$};
+      \end{scope}
+      \node[below left]at(0,0){O};
+      \draw[dashed]({sqrt(2.713)},0)node[below]{$\sqrt{e}$}--({sqrt(2.713)},1);
+      \node[below right]at(1,0){1};
+      \xrotationarrow[-0.05]{2};
+      \draw(2.2,{2*ln(2.2)})to[bend right](2.7,{2*ln(2.2)-0.5})node[right]{$y=g(x)$};
+    \end{tikzpicture}
+  \end{center}
+  上図より,求める体積は,
+  \begin{align*}
+    &\dfrac{V}{\pi}=\dint{0}{\sqrt{e}}\p{\dfrac{x^2}{e}}dx-\dint{1}{\sqrt{e}}\p{2\log x}^2dx\\
+    &=\tint{\dfrac{x^5}{5e^2}}{0}{\sqrt{e}}-4\tint{x\p{\log x}^2-2x\log x+2x}{1}{\sqrt{e}}\\
+    &=\dfrac{e^2\sqrt{e}}{5e^2}-4\sqrt{e}\B{\p{\dfrac12}^2-2\cdot\dfrac12+2}+8\\
+    &=\dfrac{\sqrt{e}}{5}-5\sqrt{e}+8
+  \end{align*}
+  $\yueni V=\ans{\pi\p{8-\dfrac{24}{5}\sqrt{e}}}$
 \end{document}
